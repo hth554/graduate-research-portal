@@ -1,115 +1,148 @@
 // js/app.js
-// 应用入口，集成所有模块
+// 应用入口：主题切换、移动端菜单、滚动监听、滚动定位高亮、管理入口
 
 import EventBus, { EVENTS } from './core/EventBus.js';
 import ApiClient from './core/ApiClient.js';
 import DataService from './services/DataService.js';
-import Renderer from './ui/Renderer.js';
-import ModalManager from './ui/ModalManager.js';
+import Renderer from './ui/Renderer.js';        // 导入即初始化并完成首次渲染
+import ModalManager from './ui/ModalManager.js'; // 导入即绑定弹窗事件
 import Toast from './ui/Toast.js';
 import { STORAGE_KEYS } from './config/constants.js';
 
-// 监听 Toast 事件
+// Toast 事件桥接
 EventBus.on(EVENTS.UI_SHOW_TOAST, ({ message, type }) => {
     Toast.show(message, type);
 });
 
-// 主题切换
+/**
+ * 应用主题（html.dark-mode 类由 <head> 内联脚本在首帧前恢复，此处只做同步）
+ */
+function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark-mode', dark);
+    localStorage.setItem(STORAGE_KEYS.THEME, dark ? 'dark' : 'light');
+
+    // 同步浏览器地址栏颜色
+    const meta = document.querySelector('meta[name="theme-color"]');
+    meta?.setAttribute('content', dark ? '#17202a' : '#2c3e50');
+
+    // 同步切换图标
+    const icon = document.querySelector('#theme-toggle i');
+    if (icon) icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+}
+
 function initTheme() {
-    const themeToggle = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark-mode');
-        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-    }
-    themeToggle.addEventListener('click', () => {
-        const isDark = document.body.classList.toggle('dark-mode');
-        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
-        themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    applyTheme(document.documentElement.classList.contains('dark-mode'));
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark-mode'));
     });
 }
 
-// 移动端菜单
 function initMobileMenu() {
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.querySelector('.nav-menu');
-    hamburger?.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
+    if (!hamburger || !navMenu) return;
+
+    const close = () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+    };
+
+    hamburger.addEventListener('click', () => {
+        const open = navMenu.classList.toggle('active');
+        hamburger.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+    });
+
+    // 点击任意导航链接后自动收起菜单
+    navMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+
+    // 窗口放大回桌面布局时复位
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) close();
     });
 }
 
-// 返回顶部
+/**
+ * 滚动定位高亮：当前所在区块对应的导航项高亮
+ */
+function initScrollSpy() {
+    const links = [...document.querySelectorAll('.nav-link')]
+        .filter((l) => {
+            const href = l.getAttribute('href') || '';
+            return href.startsWith('#') && href.length > 1;
+        });
+    const sections = links
+        .map((l) => document.querySelector(l.getAttribute('href')))
+        .filter(Boolean);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((l) => {
+                l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`);
+            });
+        });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach((s) => observer.observe(s));
+}
+
 function initBackToTop() {
     const btn = document.getElementById('backToTop');
+    const statusPill = document.getElementById('permission-status');
     window.addEventListener('scroll', () => {
-        btn.classList.toggle('show', window.scrollY > 300);
-    });
-    btn.addEventListener('click', () => {
+        btn?.classList.toggle('show', window.scrollY > 300);
+        // 状态条滚动后自动淡出，避免遮挡正文；回到顶部时恢复
+        statusPill?.classList.toggle('hidden-on-scroll', window.scrollY > 400);
+    }, { passive: true });
+    btn?.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
 
-// 管理面板按钮
+// 管理面板入口：已登录则退出，未登录弹出 Token 输入框
 function initAdminPanel() {
-    const adminToggle = document.getElementById('admin-toggle');
-    if (adminToggle) {
-        adminToggle.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (ApiClient.hasValidToken()) {
-                // 已登录则退出
-                ApiClient.clearToken();
-                EventBus.emit(EVENTS.AUTH_CHANGED);
-                Toast.info('已退出管理员模式');
-            } else {
-                // 未登录则弹出 Token 输入框
-                EventBus.emit('ui:request-token', {
-                    callback: () => {
-                        EventBus.emit(EVENTS.AUTH_CHANGED);
-                        DataService.syncFromGitHub();
-                    }
-                });
-            }
-        });
-    }
+    document.getElementById('admin-toggle')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (ApiClient.hasValidToken()) {
+            ApiClient.clearToken();
+            EventBus.emit(EVENTS.AUTH_CHANGED);
+            Toast.info('已退出管理员模式');
+        } else {
+            EventBus.emit('ui:request-token', {
+                callback: () => {
+                    EventBus.emit(EVENTS.AUTH_CHANGED);
+                    DataService.syncFromGitHub();
+                }
+            });
+        }
+    });
+}
+
+function initFooterYear() {
+    const el = document.getElementById('footer-year');
+    if (el) el.textContent = String(new Date().getFullYear());
 }
 
 // 启动应用
 async function init() {
-    console.log('🚀 应用启动...');
-    
-    // 初始化 UI 组件
     initTheme();
     initMobileMenu();
+    initScrollSpy();
     initBackToTop();
     initAdminPanel();
-    
-    // 注意：Renderer 和 ModalManager 通过 import 会自动初始化（它们的构造函数会执行）
-    // 只需确保它们被导入即可
-    
-    // 尝试从 GitHub 同步数据
+    initFooterYear();
+
+    // 从 GitHub 同步最新数据（失败时静默降级为缓存/默认数据）
     try {
         await DataService.syncFromGitHub();
     } catch (error) {
         console.warn('初始同步失败，使用本地数据', error);
     }
-    
-    // 显示连接状态
-    const statusDiv = document.getElementById('permission-status');
-    const statusMsg = document.getElementById('status-message');
-    if (statusDiv && statusMsg) {
-        if (ApiClient.hasValidToken()) {
-            statusMsg.innerHTML = '🔓 管理员模式 | 数据实时同步';
-            statusDiv.className = 'permission-status status-authenticated';
-        } else {
-            statusMsg.innerHTML = '👁️ 游客模式 | 只能查看数据';
-            statusDiv.className = 'permission-status status-guest';
-        }
-        statusDiv.style.display = 'block';
-    }
-    
+
     console.log('✅ 应用初始化完成');
 }
 
-// 启动
 init();

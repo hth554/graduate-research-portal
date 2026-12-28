@@ -1,5 +1,5 @@
 // js/config/constants.js
-// 全局常量配置
+// 全局常量配置（GitHub 仓库、存储键、分类与状态映射的唯一来源）
 
 // 分类名称映射表
 export const CATEGORY_MAP = {
@@ -30,7 +30,7 @@ export const STATUS_TEXT = {
     'pending': '待审核'
 };
 
-// 成果类型颜色
+// 类型颜色（成果 / 近况共用）
 export const TYPE_COLORS = {
     '期刊论文': '#2ecc71',
     '会议论文': '#9b59b6',
@@ -45,7 +45,7 @@ export const TYPE_COLORS = {
     '产学研合作': '#34495e'
 };
 
-// GitHub 仓库配置
+// GitHub 仓库配置（ApiClient / 数据服务统一引用）
 export const GITHUB_CONFIG = {
     owner: 'HTH554',
     repo: 'graduate-research-portal',
@@ -59,4 +59,31 @@ export const STORAGE_KEYS = {
     THEME: 'lab_theme_preference',
     DATA_CACHE: 'research_portal_data',
     FILTER_STATE: 'project_filter_state'
+};
+
+// 站点信息
+export const SITE_CONFIG = {
+    name: '学术研究门户',
+    baseUrl: 'https://hth554.github.io/graduate-research-portal/'
+};
+
+// 默认配图（新增记录时的初始图片）
+export const DEFAULT_IMAGES = {
+    project: 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=500',
+    advisor: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200',
+    student: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200'
+};
+
+// 图片加载失败时的本地占位图（内联 SVG，不依赖外网）
+const svgPlaceholder = (label, width = 600, height = 400) =>
+    'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
+        `<rect width="${width}" height="${height}" fill="#e9ecef"/>` +
+        `<text x="${width / 2}" y="${height / 2}" font-family="sans-serif" font-size="26" fill="#6c757d" text-anchor="middle" dominant-baseline="middle">${label}</text>` +
+        `</svg>`
+    );
+
+export const PLACEHOLDER_IMAGES = {
+    project: svgPlaceholder('暂无图片'),
+    avatar: svgPlaceholder('暂无头像', 200, 200)
 };

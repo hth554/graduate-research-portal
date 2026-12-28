@@ -1,27 +1,31 @@
 // js/ui/Toast.js
-// 轻提示组件
+// 轻提示组件：样式由 css/style.css 的 .toast 系列定义
+
+import { escapeHtml } from '../utils/helpers.js';
+
+const TYPE_ICONS = {
+    success: 'fa-circle-check',
+    error: 'fa-circle-exclamation',
+    warning: 'fa-triangle-exclamation',
+    info: 'fa-circle-info'
+};
 
 class Toast {
     constructor() {
         this.container = null;
-        this.initContainer();
+        this.maxVisible = 5; // 同时最多显示 5 条，避免刷屏
     }
 
-    initContainer() {
-        // 创建专用容器
-        this.container = document.createElement('div');
-        this.container.className = 'toast-container';
-        this.container.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 10001;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            pointer-events: none;
-        `;
-        document.body.appendChild(this.container);
+    /**
+     * 获取（或懒创建）Toast 容器
+     */
+    getContainer() {
+        if (!this.container || !this.container.isConnected) {
+            this.container = document.createElement('div');
+            this.container.className = 'toast-container';
+            document.body.appendChild(this.container);
+        }
+        return this.container;
     }
 
     /**
@@ -32,95 +36,50 @@ class Toast {
      * @returns {HTMLElement} toast 元素
      */
     show(message, type = 'info', duration = 3000) {
+        const container = this.getContainer();
+
+        // 超出上限时移除最旧的提示
+        while (container.children.length >= this.maxVisible) {
+            container.firstElementChild.remove();
+        }
+
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
-        toast.style.cssText = `
-            background: white;
-            border-radius: 8px;
-            padding: 12px 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 280px;
-            max-width: 400px;
-            pointer-events: auto;
-            transform: translateX(100%);
-            opacity: 0;
-            transition: all 0.3s ease;
-            border-left: 4px solid;
-        `;
-
-        // 根据类型设置样式
-        const typeStyles = {
-            success: { bg: '#d4edda', color: '#155724', border: '#28a745', icon: 'check-circle' },
-            error: { bg: '#f8d7da', color: '#721c24', border: '#dc3545', icon: 'exclamation-circle' },
-            warning: { bg: '#fff3cd', color: '#856404', border: '#ffc107', icon: 'exclamation-triangle' },
-            info: { bg: '#d1ecf1', color: '#0c5460', border: '#17a2b8', icon: 'info-circle' }
-        };
-
-        const style = typeStyles[type] || typeStyles.info;
-        toast.style.background = style.bg;
-        toast.style.color = style.color;
-        toast.style.borderLeftColor = style.border;
-
+        toast.setAttribute('role', 'status');
         toast.innerHTML = `
-            <i class="fas fa-${style.icon}" style="font-size: 1.2rem;"></i>
-            <span style="flex: 1; font-weight: 500;">${this.escapeHtml(message)}</span>
-            <button class="toast-close" style="background: none; border: none; color: inherit; cursor: pointer; font-size: 1.2rem; opacity: 0.6;">&times;</button>
-        `;
+            <i class="fas ${TYPE_ICONS[type] || TYPE_ICONS.info}" aria-hidden="true"></i>
+            <span class="toast-message">${escapeHtml(message)}</span>
+            <button type="button" class="toast-close" aria-label="关闭提示">&times;</button>`;
 
-        this.container.appendChild(toast);
+        container.appendChild(toast);
 
-        // 绑定关闭事件
-        const closeBtn = toast.querySelector('.toast-close');
-        closeBtn.addEventListener('click', () => this.close(toast));
+        const close = () => this.close(toast);
+        toast.querySelector('.toast-close').addEventListener('click', close);
 
         // 动画入场
-        setTimeout(() => {
-            toast.style.transform = 'translateX(0)';
-            toast.style.opacity = '1';
-        }, 10);
+        requestAnimationFrame(() => toast.classList.add('show'));
 
         // 自动关闭
         if (duration > 0) {
-            setTimeout(() => this.close(toast), duration);
+            setTimeout(close, duration);
         }
 
         return toast;
     }
 
+    /**
+     * 关闭提示（带退出动画）
+     */
     close(toast) {
-        toast.style.transform = 'translateX(100%)';
-        toast.style.opacity = '0';
-        setTimeout(() => {
-            if (toast.parentNode) {
-                toast.parentNode.removeChild(toast);
-            }
-        }, 300);
+        if (!toast.isConnected) return;
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
     }
 
-    success(message, duration) {
-        return this.show(message, 'success', duration);
-    }
-
-    error(message, duration) {
-        return this.show(message, 'error', duration);
-    }
-
-    warning(message, duration) {
-        return this.show(message, 'warning', duration);
-    }
-
-    info(message, duration) {
-        return this.show(message, 'info', duration);
-    }
-
-    escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
+    success(message, duration) { return this.show(message, 'success', duration); }
+    error(message, duration) { return this.show(message, 'error', duration); }
+    warning(message, duration) { return this.show(message, 'warning', duration); }
+    info(message, duration) { return this.show(message, 'info', duration); }
 }
 
 // 导出单例

@@ -4,16 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>学术研究门户 | 研究生课题展示与管理平台</title>
+
+    <!-- SEO / 社交分享 -->
+    <meta name="description" content="连接研究生、导师与学术资源的一站式数字化桥梁：课题展示、导师与学生介绍、学术成果与研究动态。">
+    <meta name="keywords" content="课题组,研究生,学术研究,生态学,遥感,城市生态,课题展示,学术成果">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="canonical" href="https://hth554.github.io/graduate-research-portal/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="学术研究门户 | 研究生课题展示与管理平台">
+    <meta property="og:description" content="连接研究生、导师与学术资源的一站式数字化桥梁，促进跨学科研究与学术交流。">
+    <meta property="og:url" content="https://hth554.github.io/graduate-research-portal/">
+    <meta property="og:image" content="https://s41.ax1x.com/2025/12/29/pZtFvUU.jpg">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- 首帧前恢复已保存的主题，避免深色模式闪烁（FOUC） -->
+    <script>try{if(localStorage.getItem('lab_theme_preference')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}</script>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- 资源预连接，加速第三方资源加载 -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://s41.ax1x.com">
+    <link rel="preload" as="image" href="https://s41.ax1x.com/2025/12/29/pZtFvUU.jpg">
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 </head>
 <body>
+    <noscript>
+        <p style="text-align:center;padding:12px;background:#fff3cd;color:#856404;">
+            本网站需要启用 JavaScript 才能加载数据，请在浏览器设置中开启后刷新页面。
+        </p>
+    </noscript>
+
     <header class="header">
         <div class="container">
-            <nav class="navbar">
-                <a href="#" class="logo"><i class="fas fa-graduation-cap"></i><span>学术研究门户</span></a>
+            <nav class="navbar" aria-label="主导航">
+                <a href="#home" class="logo"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>学术研究门户</span></a>
                 <ul class="nav-menu">
                     <li class="nav-item"><a href="#home" class="nav-link active">首页</a></li>
                     <li class="nav-item"><a href="#projects" class="nav-link">课题展示</a></li>
@@ -21,28 +52,26 @@
                     <li class="nav-item"><a href="#students" class="nav-link">学生介绍</a></li>
                     <li class="nav-item"><a href="#publications" class="nav-link">学术成果</a></li>
                     <li class="nav-item"><a href="#updates" class="nav-link">研究近况</a></li>
-                    <li class="nav-item" id="admin-nav-item"><a href="#" class="nav-link" id="admin-toggle"><i class="fas fa-user-shield"></i> 管理</a></li>
+                    <li class="nav-item" id="admin-nav-item"><a href="#admin" class="nav-link" id="admin-toggle"><i class="fas fa-user-shield" aria-hidden="true"></i> 管理</a></li>
                 </ul>
                 <div class="nav-actions">
-                    <button class="btn btn-outline" id="theme-toggle"><i class="fas fa-moon"></i></button>
-                    <div class="hamburger" id="hamburger">
+                    <button class="btn btn-outline" id="theme-toggle" type="button" aria-label="切换深色/浅色主题"><i class="fas fa-moon"></i></button>
+                    <button class="hamburger" id="hamburger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-menu">
                         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-                    </div>
+                    </button>
                 </div>
             </nav>
         </div>
     </header>
 
     <div class="permission-status" id="permission-status" style="display: none;">
-        <div class="container">
-            <span id="status-message"></span>
-            <button class="btn btn-sm" id="enter-admin-btn" style="margin-left: 10px; display: none;">
-                <i class="fas fa-key"></i> 输入Token管理数据
-            </button>
-            <button class="btn btn-sm btn-warning" id="logout-btn" style="margin-left: 10px; display: none;">
-                <i class="fas fa-sign-out-alt"></i> 退出登录
-            </button>
-        </div>
+        <span id="status-message"></span>
+        <button class="btn btn-sm" id="enter-admin-btn" style="display: none;" type="button">
+            <i class="fas fa-key" aria-hidden="true"></i> 输入Token管理数据
+        </button>
+        <button class="btn btn-sm btn-warning" id="logout-btn" style="display: none;" type="button">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i> 退出登录
+        </button>
     </div>
 
     <section class="hero" id="home">
@@ -54,7 +83,7 @@
                 <div class="hero-actions"><a href="#projects" class="btn btn-primary">探索课题</a></div>
             </div>
             <div class="hero-image">
-                <img src="https://s41.ax1x.com/2025/12/29/pZtFvUU.jpg" alt="学生讨论学术研究">
+                <img src="https://s41.ax1x.com/2025/12/29/pZtFvUU.jpg" alt="学生讨论学术研究" decoding="async" fetchpriority="high">
             </div>
         </div>
     </section>
@@ -64,12 +93,12 @@
             <div class="section-header">
                 <h2 class="section-title">课题展示区</h2>
                 <p class="section-subtitle">探索各学科领域的前沿研究方向与创新项目</p>
-                <button class="btn btn-outline" id="edit-projects-btn" style="display: none; margin-top: 10px;">
-                    <i class="fas fa-edit"></i> 编辑课题
+                <button class="btn btn-outline" id="edit-projects-btn" style="display: none; margin-top: 10px;" type="button">
+                    <i class="fas fa-edit" aria-hidden="true"></i> 编辑课题
                 </button>
             </div>
-            <div class="filters">
-                <!-- 筛选按钮将由 JavaScript 动态生成 -->
+            <div class="filters" aria-label="课题分类筛选">
+                <!-- 筛选按钮由 JavaScript 动态生成 -->
             </div>
             <div class="projects-grid" id="projects-grid"></div>
         </div>
@@ -80,8 +109,8 @@
             <div class="section-header">
                 <h2 class="section-title">导师介绍</h2>
                 <p class="section-subtitle">认识我们的优秀导师团队</p>
-                <button class="btn btn-outline" id="edit-advisors-btn" style="display: none; margin-top: 10px;">
-                    <i class="fas fa-edit"></i> 编辑导师信息
+                <button class="btn btn-outline" id="edit-advisors-btn" style="display: none; margin-top: 10px;" type="button">
+                    <i class="fas fa-edit" aria-hidden="true"></i> 编辑导师信息
                 </button>
             </div>
             <div class="advisors-grid" id="advisors-grid"></div>
@@ -93,8 +122,8 @@
             <div class="section-header">
                 <h2 class="section-title">学生介绍</h2>
                 <p class="section-subtitle">认识我们的优秀研究生团队</p>
-                <button class="btn btn-outline" id="edit-students-btn" style="display: none; margin-top: 10px;">
-                    <i class="fas fa-edit"></i> 编辑学生信息
+                <button class="btn btn-outline" id="edit-students-btn" style="display: none; margin-top: 10px;" type="button">
+                    <i class="fas fa-edit" aria-hidden="true"></i> 编辑学生信息
                 </button>
             </div>
             <div class="students-grid" id="students-grid"></div>
@@ -106,8 +135,8 @@
             <div class="section-header">
                 <h2 class="section-title">学术成果</h2>
                 <p class="section-subtitle">最新发表的论文、专利与学术成果</p>
-                <button class="btn btn-outline" id="edit-publications-btn" style="display: none; margin-top: 10px;">
-                    <i class="fas fa-edit"></i> 编辑学术成果
+                <button class="btn btn-outline" id="edit-publications-btn" style="display: none; margin-top: 10px;" type="button">
+                    <i class="fas fa-edit" aria-hidden="true"></i> 编辑学术成果
                 </button>
             </div>
             <div class="publications-grid" id="publications-grid"></div>
@@ -119,8 +148,8 @@
             <div class="section-header">
                 <h2 class="section-title">研究近况</h2>
                 <p class="section-subtitle">最新研究动态、项目进展与团队活动</p>
-                <button class="btn btn-outline" id="edit-updates-btn" style="display: none; margin-top: 10px;">
-                    <i class="fas fa-edit"></i> 编辑研究近况
+                <button class="btn btn-outline" id="edit-updates-btn" style="display: none; margin-top: 10px;" type="button">
+                    <i class="fas fa-edit" aria-hidden="true"></i> 编辑研究近况
                 </button>
             </div>
             <div class="updates-grid" id="updates-grid"></div>
@@ -131,13 +160,13 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3 class="footer-title"><i class="fas fa-graduation-cap"></i>学术研究门户</h3>
+                    <h3 class="footer-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i>学术研究门户</h3>
                     <p class="footer-description">连接研究生、导师与学术资源的一站式数字化桥梁，促进跨学科研究与学术交流。</p>
                     <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="https://github.com/HTH554" class="social-link" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link" aria-label="微信"><i class="fab fa-weixin"></i></a>
                     </div>
                 </div>
                 <div class="footer-column">
@@ -154,29 +183,29 @@
                     <ul class="footer-links">
                         <li><a href="#publications">学术成果</a></li>
                         <li><a href="#updates">研究近况</a></li>
-                        <li><a href="#">投稿指南</a></li>
+                        <li><a href="#projects">在研课题</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h4 class="footer-column-title">联系我们</h4>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-map-marker-alt"></i>海南大学海甸校区</li>
-                        <li><i class="fas fa-phone"></i> (010) 8231-1234</li>
-                        <li><i class="fas fa-envelope"></i> research@university.edu.cn</li>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i>海南大学海甸校区</li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> (010) 8231-1234</li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> research@university.edu.cn</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023 学术研究门户. 版权所有.</p>
+                <p>&copy; 2023-<span id="footer-year">2026</span> 学术研究门户. 版权所有.</p>
                 <p>本网站为研究生课题展示与管理平台，旨在促进学术交流与研究合作。</p>
                 <p id="admin-status" style="font-size: 12px; color: #aaa; margin-top: 10px;"></p>
             </div>
         </div>
     </footer>
 
-    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="返回顶部"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
 
-    <!-- 使用 ES Module 方式引入入口文件，替代所有旧脚本 -->
+    <!-- ES Module 入口：Renderer / ModalManager / Toast 在导入时自动初始化 -->
     <script type="module" src="js/app.js"></script>
 </body>
 </html>
