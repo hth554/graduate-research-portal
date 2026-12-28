@@ -22,6 +22,20 @@
     <script>try{if(localStorage.getItem('lab_theme_preference')==='dark')document.documentElement.classList.add('dark-mode')}catch(e){}</script>
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+    <!-- 结构化数据（SEO） -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "学术研究门户",
+      "url": "https://hth554.github.io/graduate-research-portal/",
+      "description": "连接研究生、导师与学术资源的一站式数字化桥梁：课题展示、导师与学生介绍、学术成果与研究动态。",
+      "address": { "@type": "PostalAddress", "addressLocality": "海口", "addressRegion": "海南", "addressCountry": "CN" }
+    }
+    </script>
 
     <!-- 资源预连接，加速第三方资源加载 -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -35,6 +49,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- 阅读进度条 -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     <noscript>
         <p style="text-align:center;padding:12px;background:#fff3cd;color:#856404;">
             本网站需要启用 JavaScript 才能加载数据，请在浏览器设置中开启后刷新页面。
@@ -55,6 +72,7 @@
                     <li class="nav-item" id="admin-nav-item"><a href="#admin" class="nav-link" id="admin-toggle"><i class="fas fa-user-shield" aria-hidden="true"></i> 管理</a></li>
                 </ul>
                 <div class="nav-actions">
+                    <button class="btn-icon nav-search-btn" id="search-toggle" type="button" aria-label="全站搜索" title="全站搜索（快捷键 /）"><i class="fas fa-search"></i></button>
                     <button class="btn btn-outline" id="theme-toggle" type="button" aria-label="切换深色/浅色主题"><i class="fas fa-moon"></i></button>
                     <button class="hamburger" id="hamburger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-menu">
                         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -81,6 +99,14 @@
                 <p class="hero-subtitle">连接研究生、导师与学术资源的一站式数字化桥梁</p>
                 <p class="hero-description">本平台提供全面的课题信息展示、研究进度跟踪和学术资源整合服务，旨在促进跨学科研究与学术交流，展示前沿研究方向与创新项目。</p>
                 <div class="hero-actions"><a href="#projects" class="btn btn-primary">探索课题</a></div>
+                <!-- 团队数据统计带（数字由 JS 填充并滚动计数） -->
+                <div class="hero-stats" id="hero-stats" aria-label="团队数据统计">
+                    <div class="stat"><span class="stat-num" id="stat-projects">–</span><span class="stat-label">在研课题</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-num" id="stat-pubs">–</span><span class="stat-label">学术成果</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-num" id="stat-members">–</span><span class="stat-label">团队成员</span></div>
+                </div>
             </div>
             <div class="hero-image">
                 <img src="https://s41.ax1x.com/2025/12/29/pZtFvUU.jpg" alt="学生讨论学术研究" decoding="async" fetchpriority="high">
@@ -91,6 +117,7 @@
     <section class="section projects-section" id="projects">
         <div class="container">
             <div class="section-header">
+                <span class="section-eyebrow">01 · 研究课题</span>
                 <h2 class="section-title">课题展示区</h2>
                 <p class="section-subtitle">探索各学科领域的前沿研究方向与创新项目</p>
                 <button class="btn btn-outline" id="edit-projects-btn" style="display: none; margin-top: 10px;" type="button">
@@ -107,6 +134,7 @@
     <section class="section advisors-section" id="advisors">
         <div class="container">
             <div class="section-header">
+                <span class="section-eyebrow">02 · 师资力量</span>
                 <h2 class="section-title">导师介绍</h2>
                 <p class="section-subtitle">认识我们的优秀导师团队</p>
                 <button class="btn btn-outline" id="edit-advisors-btn" style="display: none; margin-top: 10px;" type="button">
@@ -120,6 +148,7 @@
     <section class="section students-section" id="students">
         <div class="container">
             <div class="section-header">
+                <span class="section-eyebrow">03 · 学生成员</span>
                 <h2 class="section-title">学生介绍</h2>
                 <p class="section-subtitle">认识我们的优秀研究生团队</p>
                 <button class="btn btn-outline" id="edit-students-btn" style="display: none; margin-top: 10px;" type="button">
@@ -133,6 +162,7 @@
     <section class="section publications-section" id="publications">
         <div class="container">
             <div class="section-header">
+                <span class="section-eyebrow">04 · 学术成果</span>
                 <h2 class="section-title">学术成果</h2>
                 <p class="section-subtitle">最新发表的论文、专利与学术成果</p>
                 <button class="btn btn-outline" id="edit-publications-btn" style="display: none; margin-top: 10px;" type="button">
@@ -146,6 +176,7 @@
     <section class="section updates-section" id="updates">
         <div class="container">
             <div class="section-header">
+                <span class="section-eyebrow">05 · 团队动态</span>
                 <h2 class="section-title">研究近况</h2>
                 <p class="section-subtitle">最新研究动态、项目进展与团队活动</p>
                 <button class="btn btn-outline" id="edit-updates-btn" style="display: none; margin-top: 10px;" type="button">

@@ -10,6 +10,7 @@ import { escapeHtml, safeUrl, truncate, formatDate } from '../utils/helpers.js';
 class Renderer {
     constructor() {
         this.currentFilter = 'all';
+        this.expandedYears = null; // 学术成果展开的年份集合（默认仅最近一年）
         this.DOM = {
             projectsGrid: document.getElementById('projects-grid'),
             advisorsGrid: document.getElementById('advisors-grid'),
@@ -181,6 +182,21 @@ class Renderer {
         this.renderStudents();
         this.renderPublications();
         this.renderUpdates();
+        this.renderStats();
+        // 通知外部（app.js）重新挂载滚动渐入观察器
+        EventBus.emit('ui:rendered');
+    }
+
+    /**
+     * 首页统计带：在研课题 / 学术成果 / 团队成员
+     */
+    renderStats() {
+        const projects = DataService.getData('projects').length;
+        const pubs = DataService.getData('publications').length;
+        const members = DataService.getData('advisors').length + DataService.getData('students').length;
+        countUpTo(document.getElementById('stat-projects'), projects);
+        countUpTo(document.getElementById('stat-pubs'), pubs);
+        countUpTo(document.getElementById('stat-members'), members);
     }
 
     /**
@@ -247,7 +263,7 @@ class Renderer {
             const image = safeUrl(project.image) || DEFAULT_IMAGES.project;
 
             return `
-            <article class="project-card" data-id="${project.id}" data-category="${escapeHtml(project.category)}">
+            <article class="project-card" data-id="${project.id}" data-category="${escapeHtml(project.category)}" data-reveal>
                 <div class="project-image">
                     <img src="${image}"
                          alt="${escapeHtml(project.title)}"
@@ -311,7 +327,7 @@ class Renderer {
         }
 
         this.DOM.advisorsGrid.innerHTML = advisors.map((advisor) => `
-            <article class="advisor-card" data-id="${advisor.id}">
+            <article class="advisor-card" data-id="${advisor.id}" data-reveal>
                 <div class="advisor-avatar">
                     <img src="${safeUrl(advisor.avatar) || PLACEHOLDER_IMAGES.avatar}"
                          alt="${escapeHtml(advisor.name)}"
@@ -352,7 +368,7 @@ class Renderer {
         }
 
         this.DOM.studentsGrid.innerHTML = students.map((student) => `
-            <article class="student-card" data-id="${student.id}">
+            <article class="student-card" data-id="${student.id}" data-reveal>
                 <div class="student-avatar">
                     <img src="${safeUrl(student.avatar) || PLACEHOLDER_IMAGES.avatar}"
                          alt="${escapeHtml(student.name)}"
@@ -380,7 +396,7 @@ class Renderer {
     }
 
     /**
-     * 渲染学术成果
+     * 渲染学术成果（按年份分组折叠列表）
      */
     renderPublications() {
         if (!this.DOM.publicationsGrid) return;
@@ -392,39 +408,79 @@ class Renderer {
             return;
         }
 
-        this.DOM.publicationsGrid.innerHTML = pubs.map((pub) => {
-            const typeColor = TYPE_COLORS[pub.type] || '#3498db';
-            const doiUrl = pub.doi ? safeUrl(pub.doi.startsWith('http') ? pub.doi : 'https://doi.org/' + pub.doi) : '';
+        // 按年份分组，年份倒序
+        const groups = new Map();
+        pubs.forEach((pub) => {
+            const year = getPubYear(pub);
+            if (!groups.has(year)) groups.set(year, []);
+            groups.get(year).push(pub);
+        });
+        const years = [...groups.keys()].sort((a, b) => b - a);
 
-            return `
-            <article class="publication-card" data-id="${pub.id}">
-                <div class="publication-header">
-                    <span class="publication-type" style="background-color: ${typeColor}22; color: ${typeColor};">${escapeHtml(pub.type)}</span>
-                    <h3 class="publication-title">${escapeHtml(pub.title)}</h3>
-                    <p class="publication-authors"><i class="fas fa-users" aria-hidden="true"></i> ${escapeHtml(pub.authors)}</p>
-                    <p class="publication-venue"><i class="fas fa-book" aria-hidden="true"></i> ${escapeHtml(pub.venue)}</p>
-                    ${doiUrl ? `<p class="publication-doi"><i class="fas fa-link" aria-hidden="true"></i> <a href="${doiUrl}" target="_blank" rel="noopener">DOI: ${escapeHtml(pub.doi)}</a></p>` : ''}
-                </div>
-                <div class="publication-body">
-                    <p class="publication-abstract"><strong>摘要：</strong>${escapeHtml(truncate(pub.abstract, 200))}</p>
-                    <div class="publication-actions">
-                        ${pub.link && safeUrl(pub.link) !== '#' ? `<a href="${safeUrl(pub.link)}" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-external-link-alt" aria-hidden="true"></i> 查看全文</a>` : ''}
+        // 默认仅展开最近一年；展开状态在多次渲染间保持
+        if (!this.expandedYears) this.expandedYears = new Set([years[0]]);
+
+        this.DOM.publicationsGrid.innerHTML = `<div class="pub-groups">${years.map((year) => {
+            const list = groups.get(year);
+            const collapsed = this.expandedYears.has(year) ? '' : 'collapsed';
+            const rows = list.map((pub) => {
+                const typeColor = TYPE_COLORS[pub.type] || '#3498db';
+                const doiUrl = pub.doi ? safeUrl(pub.doi.startsWith('http') ? pub.doi : 'https://doi.org/' + pub.doi) : '';
+                const linkBtn = pub.link && safeUrl(pub.link) !== '#'
+                    ? `<a href="${safeUrl(pub.link)}" target="_blank" rel="noopener" class="pub-link-btn"><i class="fas fa-external-link-alt" aria-hidden="true"></i> 全文</a>`
+                    : '';
+
+                return `
+                <article class="pub-row" data-id="${pub.id}" data-reveal>
+                    <span class="pub-type-chip" style="background: ${typeColor}22; color: ${typeColor};">${escapeHtml(pub.type)}</span>
+                    <div class="pub-main">
+                        <h4 class="pub-title">${escapeHtml(pub.title)}</h4>
+                        <p class="pub-meta">
+                            <span class="pub-authors">${escapeHtml(pub.authors)}</span>
+                            <span class="pub-venue"> · ${escapeHtml(pub.venue)}</span>
+                            ${doiUrl ? ` · <a href="${doiUrl}" target="_blank" rel="noopener">DOI: ${escapeHtml(pub.doi)}</a>` : ''}
+                        </p>
+                    </div>
+                    <div class="pub-actions-row">
+                        ${linkBtn}
                         ${hasToken ? `
-                        <button type="button" class="btn btn-outline" data-edit-type="publication" data-id="${pub.id}" title="编辑成果" aria-label="编辑成果">
-                            <i class="fas fa-edit" aria-hidden="true"></i> 编辑
+                        <button type="button" class="btn-icon" data-edit-type="publication" data-id="${pub.id}" title="编辑成果" aria-label="编辑成果">
+                            <i class="fas fa-edit"></i>
                         </button>
-                        <button type="button" class="btn btn-outline btn-icon danger" data-delete-type="publications" data-delete-id="${pub.id}"
+                        <button type="button" class="btn-icon danger" data-delete-type="publications" data-delete-id="${pub.id}"
                                 data-delete-name="${escapeHtml(pub.title)}" title="删除成果" aria-label="删除成果">
-                            <i class="fas fa-trash" aria-hidden="true"></i>
+                            <i class="fas fa-trash"></i>
                         </button>` : ''}
                     </div>
-                </div>
-            </article>`;
-        }).join('');
+                </article>`;
+            }).join('');
+
+            return `
+            <section class="pub-group ${collapsed}" data-year="${year}" data-reveal>
+                <button type="button" class="pub-year-toggle" aria-expanded="${!collapsed}">
+                    <span class="pub-year-label">${year}<span class="pub-count">${list.length} 篇</span></span>
+                    <i class="fas fa-chevron-down pub-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="pub-list">${rows}</div>
+            </section>`;
+        }).join('')}</div>`;
+
+        // 年份折叠切换
+        this.DOM.publicationsGrid.querySelectorAll('.pub-year-toggle').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const group = btn.closest('.pub-group');
+                const year = group.dataset.year;
+                group.classList.toggle('collapsed');
+                const isCollapsed = group.classList.contains('collapsed');
+                if (isCollapsed) this.expandedYears.delete(year);
+                else this.expandedYears.add(year);
+                btn.setAttribute('aria-expanded', String(!isCollapsed));
+            });
+        });
     }
 
     /**
-     * 渲染研究近况（按日期倒序）
+     * 渲染研究近况（垂直时间线，按日期倒序）
      */
     renderUpdates() {
         if (!this.DOM.updatesGrid) return;
@@ -438,41 +494,74 @@ class Renderer {
 
         const sorted = [...updates].sort((a, b) => new Date(b.date) - new Date(a.date));
 
-        this.DOM.updatesGrid.innerHTML = sorted.map((update) => {
+        this.DOM.updatesGrid.innerHTML = `
+        <div class="timeline">${sorted.map((update) => {
             const typeColor = TYPE_COLORS[update.type] || '#3498db';
 
             return `
-            <article class="update-card" data-id="${update.id}">
-                <div class="update-header">
-                    <div class="update-date-wrapper">
-                        <span class="update-date" style="background-color: ${typeColor}22; color: ${typeColor};">${formatDate(update.date)}</span>
-                        <span class="update-type" style="color: ${typeColor};">${escapeHtml(update.type)}</span>
+            <article class="timeline-item" data-id="${update.id}" data-reveal>
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-card">
+                    <div class="timeline-head">
+                        <span class="timeline-date" style="background: ${typeColor}22; color: ${typeColor};">${formatDate(update.date)}</span>
+                        <span class="timeline-type" style="color: ${typeColor};">${escapeHtml(update.type)}</span>
                     </div>
-                    <h3 class="update-title">${escapeHtml(update.title)}</h3>
-                </div>
-                <div class="update-body">
-                    <p class="update-content">${escapeHtml(truncate(update.content, 150))}</p>
-                    <div class="update-footer">
-                        <div class="update-project">
-                            <i class="fas fa-project-diagram" aria-hidden="true"></i>
-                            <span>${escapeHtml(update.project || '未关联')}</span>
-                        </div>
-                        ${hasToken ? `
-                        <div class="update-actions">
-                            <button type="button" class="btn btn-outline btn-icon" data-edit-type="update" data-id="${update.id}" title="编辑近况" aria-label="编辑近况">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline btn-icon danger" data-delete-type="updates" data-delete-id="${update.id}"
-                                    data-delete-name="${escapeHtml(update.title)}" title="删除近况" aria-label="删除近况">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>` : ''}
+                    <h3>${escapeHtml(update.title)}</h3>
+                    <p class="timeline-content">${escapeHtml(truncate(update.content, 260))}</p>
+                    <div class="timeline-project">
+                        <i class="fas fa-project-diagram" aria-hidden="true"></i>
+                        <span>${escapeHtml(update.project || '未关联')}</span>
                     </div>
+                    ${hasToken ? `
+                    <div class="timeline-actions">
+                        <button type="button" class="btn-icon" data-edit-type="update" data-id="${update.id}" title="编辑近况" aria-label="编辑近况">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button type="button" class="btn-icon danger" data-delete-type="updates" data-delete-id="${update.id}"
+                                data-delete-name="${escapeHtml(update.title)}" title="删除近况" aria-label="删除近况">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>` : ''}
                 </div>
             </article>`;
-        }).join('');
+        }).join('')}</div>`;
     }
 }
 
 // 导出单例（导入即完成初始化与首次渲染）
 export default new Renderer();
+
+/**
+ * 数字滚动动画：从 0 计数到目标值
+ * @param {HTMLElement|null} el 目标元素
+ * @param {number} target 目标数值
+ */
+function countUpTo(el, target) {
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = String(target);
+        return;
+    }
+    const duration = 1000;
+    const start = performance.now();
+    const step = (now) => {
+        const k = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - k, 3); // easeOutCubic
+        el.textContent = String(Math.round(target * eased));
+        if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+/**
+ * 解析成果年份：优先 venue 中的年份，其次 updatedAt / createdAt
+ * @param {object} pub 成果记录
+ * @returns {number} 年份数字
+ */
+function getPubYear(pub) {
+    const match = String(pub.venue || '').match(/(19|20)\d{2}/);
+    if (match) return Number(match[0]);
+    const src = pub.updatedAt || pub.createdAt || '';
+    const y = Number(String(src).slice(0, 4));
+    return Number.isFinite(y) && y > 1900 ? y : 0;
+}

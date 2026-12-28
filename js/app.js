@@ -6,6 +6,7 @@ import ApiClient from './core/ApiClient.js';
 import DataService from './services/DataService.js';
 import Renderer from './ui/Renderer.js';        // 导入即初始化并完成首次渲染
 import ModalManager from './ui/ModalManager.js'; // 导入即绑定弹窗事件
+import Search from './ui/Search.js';             // 导入即绑定全站搜索
 import Toast from './ui/Toast.js';
 import { STORAGE_KEYS } from './config/constants.js';
 
@@ -92,14 +93,48 @@ function initScrollSpy() {
 function initBackToTop() {
     const btn = document.getElementById('backToTop');
     const statusPill = document.getElementById('permission-status');
+    const progressBar = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
         btn?.classList.toggle('show', window.scrollY > 300);
         // 状态条滚动后自动淡出，避免遮挡正文；回到顶部时恢复
         statusPill?.classList.toggle('hidden-on-scroll', window.scrollY > 400);
+        // 阅读进度条
+        if (progressBar) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0';
+        }
     }, { passive: true });
     btn?.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+}
+
+/**
+ * 滚动渐入动画：观察带 data-reveal 的元素进入视口后添加 revealed 类；
+ * 每次数据重渲染（ui:rendered）后重新挂载观察器
+ */
+function initReveal() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const attach = () => {
+        const els = document.querySelectorAll('[data-reveal]:not(.revealed)');
+        if (reduced || !('IntersectionObserver' in window)) {
+            els.forEach((el) => el.classList.add('revealed'));
+            return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        els.forEach((el) => observer.observe(el));
+    };
+
+    attach();
+    EventBus.on('ui:rendered', () => requestAnimationFrame(attach));
 }
 
 // 管理面板入口：已登录则退出，未登录弹出 Token 输入框
@@ -132,8 +167,16 @@ async function init() {
     initMobileMenu();
     initScrollSpy();
     initBackToTop();
+    initReveal();
     initAdminPanel();
     initFooterYear();
+
+    // 离线缓存（仅 https 环境注册）
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('sw.js').catch((err) => {
+            console.warn('Service Worker 注册失败', err);
+        });
+    }
 
     // 从 GitHub 同步最新数据（失败时静默降级为缓存/默认数据）
     try {

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hth554.github.io/graduate-research-portal/sitemap.xml
