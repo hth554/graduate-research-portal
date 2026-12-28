@@ -23,7 +23,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "刘曙光",
         "statusType": "in-progress",
         "status": "进行中",
-        "image": "assets/projects/eucalypt-carbon.svg",
+        "image": "assets/projects/eucalypt-lifecycle.svg",
         "id": 2,
         "createdAt": "2026-04-19",
         "updatedAt": "2026-04-19"
@@ -35,7 +35,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "刘曙光教授",
         "statusType": "in-progress",
         "status": "进行中",
-        "image": "assets/projects/soil-microbe.svg",
+        "image": "assets/projects/urban-microbe-sem.svg",
         "id": 3,
         "createdAt": "2026-04-19",
         "updatedAt": "2026-04-19"
@@ -47,7 +47,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "赵淑清",
         "statusType": "in-progress",
         "status": "进行中",
-        "image": "assets/projects/wue-urban.svg",
+        "image": "assets/projects/wue-gradient.svg",
         "id": 4,
         "createdAt": "2026-04-19",
         "updatedAt": "2026-04-19"
@@ -59,7 +59,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "赵淑清",
         "statusType": "preparation",
         "status": "筹备中",
-        "image": "assets/projects/digital-campus.svg",
+        "image": "assets/projects/campus-rs.svg",
         "id": 5,
         "createdAt": "2026-05-25",
         "updatedAt": "2026-05-25"

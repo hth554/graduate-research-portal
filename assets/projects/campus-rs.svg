@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="数字校园遥感制图与树冠识别分析图">
+  <rect width="800" height="450" fill="#fbfdfe"/>
+
+  <!-- ============ 左：遥感影像制图 ============ -->
+  <g font-family="Arial, 'Noto Sans SC', sans-serif">
+    <rect x="34" y="46" width="470" height="368" fill="#28425c" stroke="#3a4a5a" stroke-width="2.5"/>
+
+    <!-- 影像底图：绿地斑块 / 水体 / 建筑 / 道路 -->
+    <g>
+      <rect x="34" y="46" width="470" height="368" fill="#42566b"/>
+      <!-- 植被斑块（假彩色绿地） -->
+      <path d="M60 90 C 130 66, 210 84, 236 130 C 260 176, 210 226, 150 224 C 92 222, 44 176, 60 90 Z" fill="#5f9e5a"/>
+      <path d="M300 70 C 380 60, 452 96, 446 150 C 440 204, 366 226, 312 202 C 262 180, 258 96, 300 70 Z" fill="#4f8f4c"/>
+      <path d="M66 300 C 130 276, 210 300, 220 348 C 228 392, 160 414, 100 400 C 52 388, 40 322, 66 300 Z" fill="#548e51"/>
+      <path d="M330 300 C 400 288, 460 316, 452 358 C 444 398, 372 410, 330 388 C 296 370, 296 312, 330 300 Z" fill="#488a49"/>
+      <!-- 水体 -->
+      <path d="M470 380 C 492 356, 512 362, 520 388 L 520 414 L 470 414 Z" fill="#7db5d4"/>
+      <!-- 道路 -->
+      <g stroke="#d9dce2" stroke-width="7" opacity="0.9">
+        <line x1="34" y1="250" x2="504" y2="248"/>
+        <line x1="262" y1="46" x2="266" y2="414"/>
+      </g>
+      <!-- 建筑群 -->
+      <g fill="#c9ccd3">
+        <rect x="292" y="258" width="30" height="20"/><rect x="330" y="256" width="24" height="22"/>
+        <rect x="362" y="260" width="30" height="18"/><rect x="330" y="286" width="26" height="18"/>
+        <rect x="120" y="256" width="28" height="18"/><rect x="156" y="258" width="20" height="16"/>
+      </g>
+    </g>
+
+    <!-- 树冠边界识别（白色圆圈） -->
+    <g fill="none" stroke="#ffffff" stroke-width="2" opacity="0.95">
+      <circle cx="112" cy="122" r="17"/><circle cx="152" cy="106" r="13"/><circle cx="188" cy="138" r="15"/>
+      <circle cx="140" cy="168" r="14"/><circle cx="96"  cy="162" r="12"/>
+      <circle cx="338" cy="112" r="15"/><circle cx="380" cy="130" r="17"/><circle cx="416" cy="102" r="12"/>
+      <circle cx="108" cy="338" r="15"/><circle cx="150" cy="356" r="12"/><circle cx="188" cy="330" r="13"/>
+      <circle cx="368" cy="330" r="16"/><circle cx="408" cy="356" r="13"/>
+    </g>
+    <!-- 选中冠株与编号 -->
+    <g>
+      <circle cx="380" cy="130" r="20" fill="none" stroke="#ffd66e" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <rect x="386" y="104" width="26" height="20" rx="3" fill="#ffd66e"/>
+      <text x="399" y="120" font-size="14" fill="#3a2c10" text-anchor="middle" font-weight="bold">T7</text>
+      <circle cx="112" cy="122" r="20" fill="none" stroke="#7fd0ff" stroke-width="2.5" stroke-dasharray="5 4"/>
+    </g>
+
+    <!-- 坐标网格刻度 -->
+    <g stroke="#8fa8bd" stroke-width="1" opacity="0.6">
+      <line x1="151" y1="46" x2="151" y2="414"/><line x1="269" y1="46" x2="269" y2="414"/><line x1="387" y1="46" x2="387" y2="414"/>
+      <line x1="34" y1="138" x2="504" y2="138"/><line x1="34" y1="230" x2="504" y2="230"/><line x1="34" y1="322" x2="504" y2="322"/>
+    </g>
+
+    <!-- 指北针 + 比例尺 -->
+    <g transform="translate(472 84)">
+      <path d="M0 -16 L6 8 L0 3 L-6 8 Z" fill="#ffffff"/>
+      <text y="26" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">N</text>
+    </g>
+    <g>
+      <rect x="52" y="386" width="30" height="6" fill="#000000"/>
+      <rect x="82" y="386" width="30" height="6" fill="#ffffff"/>
+      <rect x="52" y="386" width="60" height="6" fill="none" stroke="#000000" stroke-width="1.5"/>
+      <text x="52" y="380" font-size="12.5" fill="#ffffff">0</text>
+      <text x="112" y="380" font-size="12.5" fill="#ffffff" text-anchor="middle">100</text>
+      <text x="158" y="380" font-size="12.5" fill="#ffffff">200 m</text>
+    </g>
+
+    <!-- 取景角标 -->
+    <g stroke="#ffd66e" stroke-width="3.5" fill="none" stroke-linecap="round">
+      <path d="M46 64 v-12 h12"/><path d="M492 64 v-12 h-12"/>
+      <path d="M46 396 v12 h12"/><path d="M492 396 v12 h-12"/>
+    </g>
+  </g>
+
+  <!-- ============ 右：识别统计面板 ============ -->
+  <g font-family="Arial, 'Noto Sans SC', sans-serif">
+    <text x="640" y="70" font-size="17" fill="#2b3a49" text-anchor="middle" font-weight="bold">树冠识别与生物量统计</text>
+
+    <!-- 直方图：冠幅分布 -->
+    <rect x="552" y="88" width="200" height="140" fill="#ffffff" stroke="#3a4a5a" stroke-width="2"/>
+    <g stroke="#dde5ea" stroke-width="1">
+      <line x1="552" y1="123" x2="752" y2="123"/><line x1="552" y1="158" x2="752" y2="158"/><line x1="552" y1="193" x2="752" y2="193"/>
+    </g>
+    <g fill="#3d7eb0">
+      <rect x="566" y="208" width="18" height="16"/>
+      <rect x="588" y="188" width="18" height="36"/>
+      <rect x="610" y="168" width="18" height="56"/>
+      <rect x="632" y="148" width="18" height="76"/>
+      <rect x="654" y="160" width="18" height="64"/>
+      <rect x="676" y="178" width="18" height="46"/>
+      <rect x="698" y="196" width="18" height="28"/>
+      <rect x="720" y="206" width="18" height="18"/>
+    </g>
+    <g font-size="13" fill="#6a7c8c">
+      <text x="652" y="236" text-anchor="middle">冠幅（m）</text>
+      <text x="566" y="106" text-anchor="middle">株数</text>
+    </g>
+
+    <!-- 统计指标 -->
+    <g>
+      <rect x="552" y="248" width="200" height="94" rx="6" fill="#f0f5f7" stroke="#c9d4dc" stroke-width="1.5"/>
+      <g font-size="15.5" fill="#2b3a49">
+        <text x="566" y="274">识别株数</text><text x="738" y="274" text-anchor="end" font-weight="bold">1,286</text>
+        <text x="566" y="300">平均冠幅</text><text x="738" y="300" text-anchor="end" font-weight="bold">6.8 m</text>
+        <text x="566" y="326">单株均生物量</text><text x="738" y="326" text-anchor="end" font-weight="bold">214 kg</text>
+      </g>
+    </g>
+
+    <!-- 处理进度 -->
+    <g>
+      <text x="552" y="374" font-size="15.5" fill="#2b3a49">生物量反演 NDVI → AGB</text>
+      <rect x="552" y="384" width="200" height="14" rx="7" fill="#e2e9ee"/>
+      <rect x="552" y="384" width="184" height="14" rx="7" fill="#4a9a6a"/>
+      <text x="762" y="396" font-size="14" fill="#2b3a49" text-anchor="end" font-weight="bold">92%</text>
+    </g>
+  </g>
+</svg>
