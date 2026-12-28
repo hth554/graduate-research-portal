@@ -3,7 +3,9 @@
 // 策略：全部 GET 请求走「网络优先，失败回退缓存」——保证内容更新即时可见，
 // 同时在离线/弱网时仍能展示站点骨架与最近一次拉取的数据
 
-const CACHE_NAME = 'portal-cache-v1';
+// 每次部署更新脚本/样式后应递增版本号：激活时自动清空旧缓存，
+// 避免网络抖动时「离线回退」端出陈旧的 JS/CSS 造成新旧混搭
+const CACHE_NAME = 'portal-cache-v2';
 
 // 核心资源预缓存（相对路径，兼容 /graduate-research-portal/ 子路径部署）
 const CORE_ASSETS = [
