@@ -125,7 +125,9 @@ class ApiClient {
      * @param {string} filename 文件名（如 research-projects.json）
      */
     async readJsonFile(filename) {
-        const rawUrl = `https://raw.githubusercontent.com/${this.owner}/${this.repo}/${this.branch}/${this.dataPath}/${filename}`;
+        // 加时间戳参数穿透 raw.githubusercontent 的 CDN 缓存（约 5 分钟），
+        // 确保管理端修改后访客立即可见
+        const rawUrl = `https://raw.githubusercontent.com/${this.owner}/${this.repo}/${this.branch}/${this.dataPath}/${filename}?_=${Date.now()}`;
 
         try {
             const response = await fetchWithTimeout(rawUrl, { cache: 'no-cache' });
