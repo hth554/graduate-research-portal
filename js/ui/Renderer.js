@@ -538,7 +538,8 @@ export default new Renderer();
  */
 function countUpTo(el, target) {
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // 后台标签页 / 减少动效偏好：直接显示最终值（rAF 在后台会暂停）
+    if (document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         el.textContent = String(target);
         return;
     }
@@ -549,6 +550,7 @@ function countUpTo(el, target) {
         const eased = 1 - Math.pow(1 - k, 3); // easeOutCubic
         el.textContent = String(Math.round(target * eased));
         if (k < 1) requestAnimationFrame(step);
+        else el.textContent = String(target);
     };
     requestAnimationFrame(step);
 }

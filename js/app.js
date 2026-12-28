@@ -134,7 +134,8 @@ function initReveal() {
     };
 
     attach();
-    EventBus.on('ui:rendered', () => requestAnimationFrame(attach));
+    // 数据重渲染后立即重新挂载（不用 rAF：后台标签页会暂停 rAF 导致漏挂）
+    EventBus.on('ui:rendered', () => attach());
 }
 
 // 管理面板入口：已登录则退出，未登录弹出 Token 输入框
