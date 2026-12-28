@@ -284,7 +284,7 @@ class ModalManager {
         const advisors = DataService.getData('advisors');
         const advisor = advisorId ? advisors.find((a) => a.id == advisorId) : {
             name: '', title: '', field: '', bio: '',
-            avatar: DEFAULT_IMAGES.advisor, email: '', website: ''
+            avatar: '', email: '', website: ''
         };
         const isEdit = !!advisorId;
 
@@ -357,7 +357,6 @@ class ModalManager {
                 const formData = new FormData(form);
                 const data = Object.fromEntries(formData.entries());
                 data.name = (data.name || '').trim();
-                data.avatar = data.avatar || DEFAULT_IMAGES.advisor;
 
                 try {
                     if (isEdit) {
@@ -381,7 +380,7 @@ class ModalManager {
         const students = DataService.getData('students');
         const student = studentId ? students.find((s) => s.id == studentId) : {
             name: '', degree: '硕士研究生', field: '', supervisor: '', research: '',
-            avatar: DEFAULT_IMAGES.student, email: ''
+            avatar: '', email: ''
         };
         const isEdit = !!studentId;
 
@@ -460,7 +459,6 @@ class ModalManager {
                 const formData = new FormData(form);
                 const data = Object.fromEntries(formData.entries());
                 data.name = (data.name || '').trim();
-                data.avatar = data.avatar || DEFAULT_IMAGES.student;
 
                 try {
                     if (isEdit) {

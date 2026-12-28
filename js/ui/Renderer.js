@@ -313,7 +313,7 @@ class Renderer {
         this.DOM.advisorsGrid.innerHTML = advisors.map((advisor) => `
             <article class="advisor-card" data-id="${advisor.id}">
                 <div class="advisor-avatar">
-                    <img src="${safeUrl(advisor.avatar) || DEFAULT_IMAGES.advisor}"
+                    <img src="${safeUrl(advisor.avatar) || PLACEHOLDER_IMAGES.avatar}"
                          alt="${escapeHtml(advisor.name)}"
                          loading="lazy" decoding="async"
                          onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGES.avatar}'">
@@ -354,7 +354,7 @@ class Renderer {
         this.DOM.studentsGrid.innerHTML = students.map((student) => `
             <article class="student-card" data-id="${student.id}">
                 <div class="student-avatar">
-                    <img src="${safeUrl(student.avatar) || DEFAULT_IMAGES.student}"
+                    <img src="${safeUrl(student.avatar) || PLACEHOLDER_IMAGES.avatar}"
                          alt="${escapeHtml(student.name)}"
                          loading="lazy" decoding="async"
                          onerror="this.onerror=null;this.src='${PLACEHOLDER_IMAGES.avatar}'">

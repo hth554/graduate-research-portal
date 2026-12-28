@@ -117,6 +117,30 @@ export const DEFAULT_ADVISORS = [
         "createdAt": "2025-12-23T18:00:08.490Z",
         "updatedAt": "2025-12-24T03:17:33.391Z",
         "id": 5
+    },
+    {
+        "id": 6,
+        "name": "晏颖杰",
+        "title": "副研究员",
+        "field": "区域与全球生态学、全球变化生态学",
+        "bio": "2019年获中国林科院-国际竹藤中心硕士学位，2023年获中国科学院地理科学与资源研究所生态学博士学位；曾在北京林业大学草业与草原学院任讲师，2026年起任海南大学生态学院副研究员。主要利用多尺度联网观测、遥感与全球数据库整合，研究碳氮水循环及生物多样性、气候、土壤的协同调控，关注气候变暖与人类活动对生态系统稳定性、植物-土壤-微生物互作及碳汇可持续性的影响。近5年以第一作者在 Communications Earth & Environment、Global Change Biology、Journal of Ecology、Functional Ecology、Geoderma 等期刊发表论文9篇；主持国家自然科学基金青年项目、中国博士后科学基金面上资助及国家资助博士后研究人员计划（C档）。",
+        "avatar": "https://ecology.hainanu.edu.cn/__local/A/86/9F/656C3A8F7540BB6829C155ACB17_8BBAF2DC_DD83.png",
+        "email": "",
+        "website": "https://ecology.hainanu.edu.cn/info/1102/12920.htm",
+        "createdAt": "2026-12-28",
+        "updatedAt": "2026-12-28"
+    },
+    {
+        "id": 7,
+        "name": "杨璐",
+        "title": "副研究员",
+        "field": "全球变化与植被生态、森林景观格局演变及其生态效应、城市生态与生物多样性、生态环境遥感监测与应用",
+        "bio": "2019年获北京师范大学硕士学位，2023年获北京大学城市与环境学院博士学位，2023-2026年在北京大学完成博士后研究，2026年起任海南大学生态学院副研究员。研究方向为全球变化与植被生态、森林景观格局演变及其生态效应、城市生态与生物多样性、生态环境遥感监测与应用。以第一作者在 Global Change Biology、Science of the Total Environment 等期刊发表多篇SCI论文，其中2025年关于积雪融化与植被春季物候的研究曾被 Nature Research Highlights 报道；主持博士后创新人才支持计划（C档）与中国博士后科学基金面上项目，并参与多项国家重点研发计划及国家自然科学基金项目。",
+        "avatar": "",
+        "email": "lu.yang@hainanu.edu.cn",
+        "website": "https://ecology.hainanu.edu.cn/info/1102/12930.htm",
+        "createdAt": "2026-12-28",
+        "updatedAt": "2026-12-28"
     }
 ];
 
