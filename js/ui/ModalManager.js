@@ -487,7 +487,7 @@ class ModalManager {
         };
         const isEdit = !!pubId;
 
-        const pubTypes = ['期刊论文', '会议论文', '专利', '专著', '技术报告'];
+        const pubTypes = ['期刊论文', '在审论文', '初稿修改', '会议论文', '专利', '专著', '技术报告'];
 
         const content = `
             <div class="modal-header">

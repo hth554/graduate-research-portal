@@ -4,7 +4,7 @@
     "title": "Global impacts of transportation infrastructure on forest degradation and loss",
     "authors": "Decheng Zhou, Jingfeng Xiao, Shuguang Liu, Lin Huang, Liangxia Zhang, Jiangwen Fan, Shuqing Zhao",
     "venue": "Nature Communications",
-    "abstract": "Transportation networks threaten global forests, but prior assessments have been regional or limited to single metrics (e.g., forest cover). Here, we present a global analysis of multidimensional road effects on forests, using high-resolution remote sensing data and a Grid-wise Environmental Matching for Background Reference (GEM-BR) strategy. We detect 18.6% lower forest cover, 2.7 m shorter canopy height, 52.2 gC m-2 yr-1 reduced net primary productivity, and 23.0 patches per km2 higher fragmentation within 1 km of roads compared to reference areas. Impacts extend up to 5 km with a clear distance decay effect, totaling 4.26 million km2 of forest loss—equivalent to 10.7% of the 2020 global forest extent. The Global South (tropics accounting for 54.8%) faces severe, worsening degradation (2000–2020), while the Global North shows milder impacts, with partial recovery. Critically, 89% of grid cells exhibit conflicting long-term trends across metrics, highlighting the inadequacy of cover-only assessments. We further find that road-linked degradation is tightly coupled with local human activity, and that global protected areas have insufficient capacity to curb ongoing degradation. Differences in impacts among regions suggest that road-linked forest degradation is tied to governance choices—urging integrated transport-forest planning to balance development and conservation.",
+    "abstract": "Transportation networks threaten global forests, but prior assessments have been regional or limited to single metrics (e.g., forest cover). Here, we present a global analysis of multidimensional road effects on forests, using high-resolution remote sensing data and a Grid-wise Environmental Matching for Background Reference (GEM-BR) strategy. We detect 18.6% lower forest cover, 2.7 m shorter canopy height, 52.2 gC m-2 yr-1 reduced net primary productivity, and 23.0 patches per km2 higher fragmentation within 1 km of roads compared to reference areas. Impacts extend up to 5 km with a clear distance decay effect, totaling 4.26 million km2 of forest loss—equivalent to 10.7% of the 2020 global forest extent. The Global South (tropics accounting for 54.8%) faces severe, worsening degradation (2000–2020), while the Global North shows milder impacts, with partial recovery. Critically, 89% of grid cells exhibit conflicting long-term trends across metrics, highlighting the inadequacy of cover-only assessments. We further find that road-linked degradation is tightly coupled with local human activity, and that global protected areas have insufficient capacity to curb ongoing degradation. Differences in impacts among regions suggest that road-linked forest degradation is tied to governance choices—urging integrated transport-forest planning to balance development and conservation.",
     "doi": "10.1038/s41467-026-69150-4",
     "link": "https://www.nature.com/articles/s41467-026-69150-4",
     "id": 1,
@@ -70,5 +70,227 @@
     "id": 6,
     "createdAt": "2026-05-24",
     "updatedAt": "2026-05-24"
+  },
+  {
+    "type": "期刊论文",
+    "title": "Allometric above- and belowground biomass models for China's subtropical forests advance pan-tropical carbon assessments",
+    "authors": "Sheng Huang, Shuguang Liu, Wenxi Tang, Yu Zhu, Shuqing Zhao",
+    "venue": "Journal of Plant Ecology, 2026, rtag196",
+    "abstract": "构建了中国亚热带森林地上与地下生物量异速生长模型，为泛热带区域的森林碳评估提供本土化的模型参数与方法的支撑。",
+    "doi": "10.1093/jpe/rtag196",
+    "link": "https://doi.org/10.1093/jpe/rtag196",
+    "id": 7,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "期刊论文",
+    "title": "Microbial mechanisms drive divergent soil nitrogen cycling in subtropical forests with contrasting carbon stocks",
+    "authors": "Liu Zhiqiong, Liu Shuguang*, et al.",
+    "venue": "Geoderma, 2026, 472: 117935",
+    "abstract": "探究碳储量差异显著的亚热带森林中，微生物机制如何驱动土壤氮循环的分化。",
+    "doi": "10.1016/j.geoderma.2026.117935",
+    "link": "https://doi.org/10.1016/j.geoderma.2026.117935",
+    "id": 8,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "期刊论文",
+    "title": "Disentangling exogenous and endogenous memory in global vegetation productivity: dominant role and future strengthening of vegetation carryover effects",
+    "authors": "Tang, W., Liu, S*.",
+    "venue": "Carbon Balance and Management, 21, 125 (2026)",
+    "abstract": "区分全球植被生产力中的外源与内源记忆效应，揭示植被滞后效应的主导作用及其未来的增强趋势。",
+    "doi": "10.1186/s13021-026-00481-x",
+    "link": "https://doi.org/10.1186/s13021-026-00481-x",
+    "id": 9,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "期刊论文",
+    "title": "Erosion-deposition dynamics shape soil microbial communities and CO₂ fluxes in a tropical island watershed",
+    "authors": "Wen, X., Yang, Y., Liu, S*, Zhao, S, et al.",
+    "venue": "Carbon Balance and Management",
+    "abstract": "研究热带岛屿流域侵蚀-沉积动态对土壤微生物群落与 CO₂ 通量的塑造作用。",
+    "doi": "10.1186/s13021-026-00531-4",
+    "link": "https://doi.org/10.1186/s13021-026-00531-4",
+    "id": 10,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "期刊论文",
+    "title": "A deep geostatistical fusion framework for forest canopy height retrieval in complex tropical terrain",
+    "authors": "Qin Z, Liu S, Zong W, et al.",
+    "venue": "Agricultural and Forest Meteorology, 2026, 391: 111499",
+    "abstract": "提出面向复杂热带地形的深度地统计学融合框架，用于森林冠层高度的高精度遥感反演。",
+    "doi": "10.1016/j.agrformet.2026.111499",
+    "link": "https://doi.org/10.1016/j.agrformet.2026.111499",
+    "id": 11,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "期刊论文",
+    "title": "Structural diversity amplifies the effects of functional diversity on forest carbon storage across stand development",
+    "authors": "Wang, C., Jiang, T., Zhu, Y., Zhou, D., Healey, J. R., Liu, S., & Zhao, S.",
+    "venue": "Global Ecology and Biogeography, 35(9), e70309 (2026)",
+    "abstract": "发现结构多样性会在林分发育过程中放大功能多样性对森林碳储量的影响。",
+    "doi": "10.1111/geb.70309",
+    "link": "https://doi.org/10.1111/geb.70309",
+    "id": 12,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "期刊论文",
+    "title": "Climate driven shifts in vegetation growth carryover and structural overshoot",
+    "authors": "Tang, W., Zhao, S, Liu, S*, et al.",
+    "venue": "Nature Climate Change",
+    "abstract": "分析气候驱动下植被生长滞后效应与结构超调的演变趋势。",
+    "id": 13,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "初稿修改",
+    "title": "Urban trees exhibit a shorter and stockier architecture than rural trees",
+    "authors": "Sheng Huang, Lu Yang, Shuguang Liu, Shuqing Zhao",
+    "venue": "PNAS",
+    "abstract": "对比城市与乡村树木的构型差异，发现城市树木呈现更矮壮的建筑结构。",
+    "id": 14,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Urbanization erodes water-use efficiency in tropical cities but prevalent compensation offsets the decline",
+    "authors": "Yilin Hou, Shuqing Zhao, Shuguang Liu",
+    "venue": "期刊待定（审稿中）",
+    "abstract": "研究城市化对热带城市水分利用效率的削弱作用，以及普遍存在的补偿机制如何抵消这一下降。",
+    "id": 15,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Global convergence of urban plant-soil phosphorus co-enrichment and stoichiometric imbalance",
+    "authors": "Yulin Huang, Shuqing Zhao, Shuguang Liu",
+    "venue": "期刊待定（审稿中）",
+    "abstract": "揭示全球范围内城市植物-土壤磷共富集与化学计量失衡的趋同特征。",
+    "id": 16,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "The Emerging Symptoms of Global Urban Expansion: Building Out, Building Up, and Pushing into the Margins",
+    "authors": "Yulin Huang, Shuqing Zhao, Hongching Goh, Delik Hudalah, Shuguang Liu",
+    "venue": "期刊待定（审稿中）",
+    "abstract": "分析全球城市扩张的三种典型症状：向外扩张、向上发展并侵占边缘地带。",
+    "id": 17,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Microbial mechanisms drive divergent soil nitrogen cycling in subtropical forests with contrasting carbon stocks",
+    "authors": "刘志琼等",
+    "venue": "Catena（审稿中）",
+    "abstract": "探究碳储量差异显著的亚热带森林中，微生物机制如何驱动土壤氮循环的分化。",
+    "id": 18,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Urbanization shapes wetland sulfur cycling functional potential through microbial community restructuring, not diversity loss",
+    "authors": "钟萍等",
+    "venue": "Cities（审稿中）",
+    "abstract": "研究城市化通过微生物群落重构（而非多样性丧失）塑造湿地硫循环功能潜力。",
+    "id": 19,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Urbanization suppresses methane but not CO2 emissions from wetland soils and decouples microbial taxonomic and functional diversity",
+    "authors": "钟萍等",
+    "venue": "Catena（审稿中）",
+    "abstract": "发现城市化抑制湿地土壤甲烷排放但对 CO2 排放影响有限，并解耦微生物分类与功能多样性。",
+    "id": 20,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Urban soil bacterial homogenization depends on taxon occupancy",
+    "authors": "钟萍等",
+    "venue": "PNAS（审稿中）",
+    "abstract": "提出城市土壤细菌均质化取决于分类单元的占据状况。",
+    "id": 21,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Age-dependent structure–volume relationships and spatial heterogeneity in short-rotation eucalypt plantations",
+    "authors": "曹睿彬等",
+    "venue": "Forest Ecology and Management（审稿中）",
+    "abstract": "分析短轮伐期桉树人工林随年龄变化的结构-材积关系与空间异质性。",
+    "id": 22,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Soil biodiversity pathways link tree diversity to ecosystem multifunctionality only under high forest carbon storage",
+    "authors": "王琛等",
+    "venue": "期刊待定（审稿中）",
+    "abstract": "揭示只有在高森林碳储量条件下，土壤生物多样性路径才连接树木多样性与生态系统多功能性。",
+    "id": 23,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Water limitation alters biodiversity–carbon relationships through forest structural diversity",
+    "authors": "王琛等",
+    "venue": "期刊待定（审稿中）",
+    "abstract": "发现水分限制通过森林结构多样性改变生物多样性-碳关系。",
+    "id": 24,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Global forest carbon losses from tropical cyclones reveal a major unaccounted disturbance flux",
+    "authors": "买合木提江·维吉旦等",
+    "venue": "Nature Communications（审稿中）",
+    "abstract": "量化全球热带气旋导致的森林碳损失，指出这一长期未被充分核算的扰动碳通量。",
+    "id": 25,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Radiant heat governs pedestrian thermal comfort in hot-humid neighbourhoods: Tree shading outperforms transpiration and canopy drag",
+    "authors": "胡芳文等",
+    "venue": "期刊待定（审稿中）",
+    "abstract": "发现辐射热主导湿热社区行人热舒适，树木遮荫的作用优于蒸腾降温与冠层拖曳。",
+    "id": 26,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "type": "在审论文",
+    "title": "Global terrestrial water-use efficiency continues to increase with diverse transitional mechanisms",
+    "authors": "张翔等",
+    "venue": "Nature（审稿中）",
+    "abstract": "指出全球陆地水分利用效率仍在持续上升，且各地区上升的过渡机制多样。",
+    "id": 27,
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28"
   }
 ]
