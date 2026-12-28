@@ -563,8 +563,11 @@ html.dark-mode .hero-stats { background: rgba(44, 62, 80, 0.55); border-color: r
 .stat-label { font-size: 0.85rem; color: var(--gray-color); margin-top: 2px; }
 .stat-divider { width: 1px; background: var(--light-gray); }
 
-/* ---------- 滚动渐入动画 ---------- */
-[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+/* ---------- 滚动渐入动画 ----------
+   仅在 html.reveal-enabled（由新版 app.js 添加）时才隐藏待渐入元素，
+   避免浏览器缓存了旧版脚本时内容卡在透明状态 */
+.reveal-enabled [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal-enabled [data-reveal].revealed { opacity: 1; transform: none; }
 [data-reveal].revealed { opacity: 1; transform: none; }
 .projects-grid > [data-reveal]:nth-child(2), .advisors-grid > [data-reveal]:nth-child(2),
 .students-grid > [data-reveal]:nth-child(2) { transition-delay: 0.08s; }

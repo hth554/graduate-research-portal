@@ -163,6 +163,8 @@ function initFooterYear() {
 
 // 启动应用
 async function init() {
+    // 标记新版脚本已就绪：渐入动画样式仅在存在观察器时才隐藏内容（防旧缓存混搭）
+    document.documentElement.classList.add('reveal-enabled');
     initTheme();
     initMobileMenu();
     initScrollSpy();
