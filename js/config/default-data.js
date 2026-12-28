@@ -23,7 +23,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "刘曙光",
         "statusType": "in-progress",
         "status": "进行中",
-        "image": "https://img.cdn1.vip/i/69e4aaaa7f2fa_1776593578.webp",
+        "image": "assets/projects/eucalypt-carbon.svg",
         "id": 2,
         "createdAt": "2026-04-19",
         "updatedAt": "2026-04-19"
@@ -35,7 +35,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "刘曙光教授",
         "statusType": "in-progress",
         "status": "进行中",
-        "image": "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=500",
+        "image": "assets/projects/soil-microbe.svg",
         "id": 3,
         "createdAt": "2026-04-19",
         "updatedAt": "2026-04-19"
@@ -47,7 +47,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "赵淑清",
         "statusType": "in-progress",
         "status": "进行中",
-        "image": "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=500",
+        "image": "assets/projects/wue-urban.svg",
         "id": 4,
         "createdAt": "2026-04-19",
         "updatedAt": "2026-04-19"
@@ -59,7 +59,7 @@ export const DEFAULT_PROJECTS = [
         "advisor": "赵淑清",
         "statusType": "preparation",
         "status": "筹备中",
-        "image": "https://img.cdn1.vip/i/6a13e0510d8ac_1779687505.webp",
+        "image": "assets/projects/digital-campus.svg",
         "id": 5,
         "createdAt": "2026-05-25",
         "updatedAt": "2026-05-25"

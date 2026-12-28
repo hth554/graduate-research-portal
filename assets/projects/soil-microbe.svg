@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="城市化与土壤微生物示意图">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#eef5ff"/>
+    </linearGradient>
+    <linearGradient id="soil2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9744f"/>
+      <stop offset="0.55" stop-color="#96653f"/>
+      <stop offset="1" stop-color="#7d5231"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="800" height="200" fill="url(#sky2)"/>
+
+  <!-- 城市天际线 -->
+  <g>
+    <rect x="18"  y="96"  width="52" height="104" fill="#94a3b8"/>
+    <rect x="80"  y="64"  width="64" height="136" fill="#64748b"/>
+    <rect x="154" y="112" width="44" height="88"  fill="#8b9bb0"/>
+    <rect x="208" y="52"  width="70" height="148" fill="#5c6b80"/>
+    <rect x="288" y="90"  width="52" height="110" fill="#7c8ca3"/>
+    <rect x="350" y="70"  width="60" height="130" fill="#64748b"/>
+    <rect x="420" y="104" width="46" height="96"  fill="#8b9bb0"/>
+    <rect x="476" y="58"  width="66" height="142" fill="#5c6b80"/>
+    <rect x="552" y="98"  width="50" height="102" fill="#7c8ca3"/>
+    <rect x="612" y="66"  width="62" height="134" fill="#64748b"/>
+    <rect x="684" y="106" width="48" height="94"  fill="#8b9bb0"/>
+    <rect x="740" y="84"  width="52" height="116" fill="#71809a"/>
+    <!-- 窗户 -->
+    <g fill="#dbe7f4" opacity="0.85">
+      <rect x="90"  y="76"  width="10" height="8"/><rect x="108" y="76"  width="10" height="8"/>
+      <rect x="90"  y="94"  width="10" height="8"/><rect x="108" y="94"  width="10" height="8"/>
+      <rect x="90"  y="112" width="10" height="8"/><rect x="108" y="112" width="10" height="8"/>
+      <rect x="218" y="64"  width="11" height="8"/><rect x="237" y="64"  width="11" height="8"/><rect x="256" y="64" width="11" height="8"/>
+      <rect x="218" y="82"  width="11" height="8"/><rect x="237" y="82"  width="11" height="8"/><rect x="256" y="82" width="11" height="8"/>
+      <rect x="218" y="100" width="11" height="8"/><rect x="237" y="100" width="11" height="8"/><rect x="256" y="100" width="11" height="8"/>
+      <rect x="486" y="70"  width="10" height="8"/><rect x="504" y="70"  width="10" height="8"/><rect x="522" y="70" width="10" height="8"/>
+      <rect x="486" y="88"  width="10" height="8"/><rect x="504" y="88"  width="10" height="8"/><rect x="522" y="88" width="10" height="8"/>
+      <rect x="486" y="106" width="10" height="8"/><rect x="504" y="106" width="10" height="8"/><rect x="522" y="106" width="10" height="8"/>
+      <rect x="622" y="78"  width="10" height="8"/><rect x="640" y="78"  width="10" height="8"/><rect x="658" y="78" width="10" height="8"/>
+      <rect x="622" y="96"  width="10" height="8"/><rect x="640" y="96"  width="10" height="8"/><rect x="658" y="96" width="10" height="8"/>
+    </g>
+  </g>
+
+  <!-- 地表草带 -->
+  <rect y="198" width="800" height="16" fill="#6aa85e"/>
+  <g fill="#5c9a52">
+    <path d="M60 198 q4 -12 8 0 z"/><path d="M300 198 q4 -12 8 0 z"/><path d="M560 198 q4 -12 8 0 z"/><path d="M740 198 q4 -12 8 0 z"/>
+  </g>
+
+  <!-- 土壤剖面 -->
+  <rect y="214" width="800" height="236" fill="url(#soil2)"/>
+  <g stroke="#835733" stroke-width="2" opacity="0.55">
+    <line x1="0" y1="268" x2="800" y2="264"/>
+    <line x1="0" y1="330" x2="800" y2="326"/>
+    <line x1="0" y1="396" x2="800" y2="392"/>
+  </g>
+  <!-- 小石块 -->
+  <g fill="#b08a63" opacity="0.8">
+    <ellipse cx="70"  cy="300" rx="12" ry="7"/>
+    <ellipse cx="700" cy="352" rx="14" ry="8"/>
+    <ellipse cx="360" cy="420" rx="11" ry="6"/>
+    <ellipse cx="240" cy="372" rx="9"  ry="5"/>
+  </g>
+
+  <!-- 微生物类群 -->
+  <!-- 杆菌（绿色） -->
+  <g fill="#3fae7a">
+    <rect x="120" y="296" width="46" height="18" rx="9"/>
+    <rect x="180" y="316" width="38" height="15" rx="7.5" opacity="0.9"/>
+    <rect x="520" y="300" width="42" height="17" rx="8.5"/>
+    <rect x="580" y="332" width="34" height="14" rx="7" opacity="0.9"/>
+    <rect x="300" y="352" width="44" height="17" rx="8.5"/>
+  </g>
+  <g fill="#2c8f61">
+    <circle cx="132" cy="305" r="2.6"/><circle cx="146" cy="305" r="2.6"/><circle cx="160" cy="305" r="2.6"/>
+    <circle cx="532" cy="308" r="2.6"/><circle cx="546" cy="308" r="2.6"/>
+  </g>
+  <!-- 球菌团（蓝紫） -->
+  <g fill="#7b6fd0">
+    <circle cx="404" cy="296" r="7"/><circle cx="418" cy="292" r="7"/><circle cx="412" cy="306" r="7"/><circle cx="426" cy="303" r="7"/><circle cx="396" cy="308" r="7"/>
+    <circle cx="662" cy="288" r="6"/><circle cx="674" cy="284" r="6"/><circle cx="670" cy="296" r="6"/>
+    <circle cx="150" cy="392" r="6"/><circle cx="162" cy="388" r="6"/><circle cx="157" cy="400" r="6"/>
+  </g>
+  <!-- 螺旋菌（青色波浪线） -->
+  <g stroke="#2aa5b8" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M250 296 q7 -9 14 0 t14 0"/>
+    <path d="M236 302 q7 -9 14 0 t14 0" opacity="0.8"/>
+    <path d="M610 416 q7 -9 14 0 t14 0"/>
+    <path d="M96 356 q7 -9 14 0 t14 0" opacity="0.9"/>
+  </g>
+  <!-- 放线菌丝状（浅色细线） -->
+  <g stroke="#e8c9a8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M470 370 l22 -14 m-22 14 l20 8 m-20 -8 l4 22"/>
+    <path d="M330 244 l20 -12 m-20 12 l18 7"/>
+  </g>
+
+  <!-- 放大镜聚焦微生物 -->
+  <g>
+    <circle cx="404" cy="300" r="52" fill="#ffffff" opacity="0.14"/>
+    <circle cx="404" cy="300" r="52" fill="none" stroke="#f4f7ff" stroke-width="6"/>
+    <line x1="441" y1="337" x2="486" y2="382" stroke="#f4f7ff" stroke-width="10" stroke-linecap="round"/>
+    <line x1="441" y1="337" x2="486" y2="382" stroke="#5c6b80" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- 城市影响下箭头（城市化压力指向土壤） -->
+  <g stroke="#4d6a94" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="9 8">
+    <path d="M228 216 C 240 238, 246 252, 252 268"/>
+  </g>
+  <path d="M252 268 l-12 -6 3 12 z" fill="#4d6a94"/>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="桉树人工林碳汇示意图">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dff1e3"/>
+      <stop offset="1" stop-color="#f4faf1"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3b4"/>
+      <stop offset="1" stop-color="#a8d69d"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8cc77f"/>
+      <stop offset="1" stop-color="#6fb35f"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c6b43"/>
+      <stop offset="1" stop-color="#7c5233"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="1" stop-color="#ffd66e"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 天空与太阳 -->
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="96" cy="86" r="44" fill="url(#sun)"/>
+
+  <!-- 远山 -->
+  <path d="M0 300 Q200 235 420 285 T800 270 V450 H0 Z" fill="url(#hillFar)"/>
+  <path d="M0 330 Q260 285 520 325 T800 315 V450 H0 Z" fill="url(#hillNear)"/>
+
+  <!-- 林带（桉树：细高树干 + 椭圆树冠） -->
+  <g>
+    <!-- 后排 -->
+    <g opacity="0.85">
+      <g transform="translate(140 252)">
+        <rect x="-4" y="-58" width="8" height="62" rx="3" fill="#8a6a4f"/>
+        <ellipse cx="0" cy="-72" rx="30" ry="26" fill="#5da052"/>
+        <ellipse cx="-14" cy="-84" rx="18" ry="15" fill="#6fb361"/>
+        <ellipse cx="15" cy="-82" rx="16" ry="14" fill="#7cc06c"/>
+      </g>
+      <g transform="translate(250 246)">
+        <rect x="-4" y="-66" width="8" height="70" rx="3" fill="#8a6a4f"/>
+        <ellipse cx="0" cy="-80" rx="33" ry="28" fill="#57994c"/>
+        <ellipse cx="-16" cy="-92" rx="19" ry="16" fill="#69ad5c"/>
+        <ellipse cx="17" cy="-90" rx="17" ry="15" fill="#75b966"/>
+      </g>
+      <g transform="translate(360 254)">
+        <rect x="-4" y="-56" width="8" height="60" rx="3" fill="#8a6a4f"/>
+        <ellipse cx="0" cy="-70" rx="29" ry="25" fill="#5fa554"/>
+        <ellipse cx="-13" cy="-81" rx="17" ry="14" fill="#71b563"/>
+        <ellipse cx="14" cy="-80" rx="16" ry="13" fill="#7ec06e"/>
+      </g>
+      <g transform="translate(620 250)">
+        <rect x="-4" y="-62" width="8" height="66" rx="3" fill="#8a6a4f"/>
+        <ellipse cx="0" cy="-76" rx="31" ry="27" fill="#57994c"/>
+        <ellipse cx="-15" cy="-88" rx="18" ry="15" fill="#69ad5c"/>
+        <ellipse cx="16" cy="-86" rx="16" ry="14" fill="#75b966"/>
+      </g>
+      <g transform="translate(724 256)">
+        <rect x="-4" y="-54" width="8" height="58" rx="3" fill="#8a6a4f"/>
+        <ellipse cx="0" cy="-67" rx="28" ry="24" fill="#5da052"/>
+        <ellipse cx="-13" cy="-78" rx="16" ry="14" fill="#6fb361"/>
+        <ellipse cx="14" cy="-77" rx="15" ry="13" fill="#7cc06c"/>
+      </g>
+    </g>
+    <!-- 前排 -->
+    <g>
+      <g transform="translate(86 330)">
+        <rect x="-5" y="-72" width="10" height="76" rx="4" fill="#7d5f45"/>
+        <ellipse cx="0" cy="-88" rx="38" ry="32" fill="#4f9245"/>
+        <ellipse cx="-19" cy="-101" rx="22" ry="18" fill="#62aa54"/>
+        <ellipse cx="20" cy="-99" rx="20" ry="17" fill="#6eb75f"/>
+      </g>
+      <g transform="translate(210 336)">
+        <rect x="-5" y="-64" width="10" height="68" rx="4" fill="#7d5f45"/>
+        <ellipse cx="0" cy="-80" rx="35" ry="30" fill="#549a48"/>
+        <ellipse cx="-17" cy="-92" rx="20" ry="17" fill="#66b155"/>
+        <ellipse cx="18" cy="-90" rx="19" ry="16" fill="#72bd62"/>
+      </g>
+      <g transform="translate(322 332)">
+        <rect x="-5" y="-70" width="10" height="74" rx="4" fill="#7d5f45"/>
+        <ellipse cx="0" cy="-86" rx="37" ry="31" fill="#4f9245"/>
+        <ellipse cx="-18" cy="-98" rx="21" ry="18" fill="#62aa54"/>
+        <ellipse cx="19" cy="-97" rx="20" ry="16" fill="#6eb75f"/>
+      </g>
+      <g transform="translate(560 338)">
+        <rect x="-5" y="-62" width="10" height="66" rx="4" fill="#7d5f45"/>
+        <ellipse cx="0" cy="-77" rx="34" ry="29" fill="#549a48"/>
+        <ellipse cx="-16" cy="-89" rx="19" ry="16" fill="#66b155"/>
+        <ellipse cx="17" cy="-88" rx="18" ry="15" fill="#72bd62"/>
+      </g>
+      <g transform="translate(676 334)">
+        <rect x="-5" y="-68" width="10" height="72" rx="4" fill="#7d5f45"/>
+        <ellipse cx="0" cy="-84" rx="36" ry="30" fill="#4f9245"/>
+        <ellipse cx="-17" cy="-96" rx="21" ry="17" fill="#62aa54"/>
+        <ellipse cx="18" cy="-95" rx="19" ry="16" fill="#6eb75f"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- CO₂ 吸收箭头 -->
+  <g stroke="#3f8f6e" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="10 9">
+    <path d="M470 200 C 500 190, 520 200, 544 214"/>
+    <path d="M690 128 C 664 122, 642 130, 622 144"/>
+  </g>
+  <g fill="#3f8f6e">
+    <path d="M544 214 l-14 -7 4 12 z"/>
+    <path d="M622 144 l14 -6 -4 12 z"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="bold">
+    <g>
+      <rect x="474" y="168" rx="12" width="52" height="26" fill="#ffffff" stroke="#3f8f6e" stroke-width="2"/>
+      <text x="500" y="187" font-size="16" fill="#2e7d5b" text-anchor="middle">CO₂</text>
+    </g>
+    <g>
+      <rect x="694" y="94" rx="12" width="52" height="26" fill="#ffffff" stroke="#3f8f6e" stroke-width="2"/>
+      <text x="720" y="113" font-size="16" fill="#2e7d5b" text-anchor="middle">CO₂</text>
+    </g>
+  </g>
+
+  <!-- 土壤碳库剖面 -->
+  <path d="M0 388 Q200 372 420 388 T800 382 V450 H0 Z" fill="url(#soil)"/>
+  <g stroke="#5f3d24" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M86 396 C 96 414, 118 420, 138 430"/>
+    <path d="M210 400 C 204 418, 186 424, 172 432"/>
+    <path d="M322 398 C 336 416, 356 422, 376 430"/>
+    <path d="M560 402 C 552 420, 534 426, 520 434"/>
+    <path d="M676 398 C 688 416, 706 422, 724 431"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="bold">
+    <g>
+      <circle cx="430" cy="424" r="17" fill="#c99b6a"/>
+      <text x="430" y="430" font-size="17" fill="#5f3d24" text-anchor="middle">C</text>
+    </g>
+    <g>
+      <circle cx="482" cy="436" r="13" fill="#c99b6a"/>
+      <text x="482" y="441" font-size="14" fill="#5f3d24" text-anchor="middle">C</text>
+    </g>
+  </g>
+</svg>

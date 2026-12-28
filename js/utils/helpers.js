@@ -25,12 +25,14 @@ export function escapeHtml(text) {
 export function safeUrl(url, allowMailto = false) {
     const str = String(url || '').trim();
     if (!str) return '';
-    const lower = str.toLowerCase();
-    if (lower.startsWith('https://') || lower.startsWith('http://')) return str;
-    if (allowMailto && lower.startsWith('mailto:')) return str;
-    // 站内相对路径（排除协议相对地址 //example.com）
-    if (str.startsWith('/') && !str.startsWith('//')) return str;
-    return '#';
+    if (/^https?:\/\//i.test(str)) return str;
+    if (allowMailto && /^mailto:/i.test(str)) return str;
+    // 带协议但非白名单（javascript:、data: 等）→ 拒绝
+    if (/^[a-z][a-z0-9+.-]*:/i.test(str)) return '#';
+    // 协议相对地址（//example.com）→ 拒绝
+    if (str.startsWith('//')) return '#';
+    // 其余视为站内相对路径（assets/...、/path、../path）
+    return str;
 }
 
 /**
